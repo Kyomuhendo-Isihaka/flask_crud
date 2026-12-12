@@ -21,7 +21,7 @@ def login():
         password = request.form['password']
         
         if email and password:
-            mycursor.execute("SELECT * FROM account WHERE email=%s", (email,))
+            mycursor.execute("SELECT * FROM account WHERE email=%s AND password=%s", (email, password))
             account = mycursor.fetchone()
                                   
             if account:
