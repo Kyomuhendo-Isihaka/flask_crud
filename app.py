@@ -37,9 +37,7 @@ def login():
 
 @app.route("/logout")
 def logout():
-    session.pop['loggedin', None]
-    session.pop['id', None]
-    session.pop['username', None]
+    session.clear()
     return redirect(url_for('login'))
 
 @app.route("/signup", methods = ["POST", "GET"])
